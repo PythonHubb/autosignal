@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your {{ name }} report</title></head>
+<body style="margin:0;padding:32px 12px;background:#0d1016;color:#eef1f5;font:15px/1.55 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<div style="max-width:600px;margin:0 auto;">
+<div style="margin-bottom:20px;font-weight:700;font-size:18px;color:#eef1f5;"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#09D8C7;vertical-align:middle;margin-right:8px;"></span>AutoSignal</div>
+<div style="background:#171b23;border-radius:20px;padding:28px;margin-bottom:12px;">
+  <p style="margin:0 0 6px;color:#9aa3b2;font-size:14px;">The report you asked for</p>
+  <h1 style="margin:0 0 6px;font-size:26px;line-height:1.15;font-weight:600;color:#eef1f5;">{{ name }}</h1>
+  <p style="margin:0;color:#9aa3b2;font-size:14px;">{{ "{:,}".format(r.complaints) }} {{ "complaint" if r.complaints == 1 else "complaints" }} from owners, received by NHTSA between {{ span }}. {{ note }}</p>
+  <table role="presentation" style="width:100%;border-collapse:collapse;margin-top:20px;"><tr>
+    {% for n, label in [("{:,}".format(r.complaints), "complaint" if r.complaints == 1 else "complaints"), ("{:,}".format(r.crash), "crash" if r.crash == 1 else "crashes"), ("{:,}".format(r.injured), "person injured" if r.injured == 1 else "people injured"), (miles, "typical miles")] %}
+    <td style="width:25%;padding:12px 8px 0 0;vertical-align:top;"><b style="display:block;font-size:28px;font-weight:400;line-height:1.1;color:#eef1f5;">{{ n }}</b><span style="color:#9aa3b2;font-size:12px;">{{ label }}</span></td>
+    {% endfor %}
+  </tr></table>
+</div>
+{% if parts %}
+<div style="background:#171b23;border-radius:20px;padding:28px;margin-bottom:12px;"><h2 style="margin:0 0 14px;font-size:15px;color:#eef1f5;">What owners report most</h2>
+<table role="presentation" style="width:100%;border-collapse:collapse;">
+{% for p in parts %}<tr><td style="width:42%;padding:6px 0;font-size:14px;color:#eef1f5;">{{ p.label }}</td><td style="padding:6px 12px;"><div style="height:8px;border-radius:4px;background:#272d38;"><div style="height:8px;border-radius:4px;background:#09D8C7;width:{{ p.pct }}%;"></div></div></td><td style="padding:6px 0;font-size:14px;text-align:right;width:48px;color:#eef1f5;">{{ "{:,}".format(p.n) }}</td></tr>
+{% endfor %}</table></div>
+{% endif %}
+{% if signs %}
+<div style="background:#171b23;border-radius:20px;padding:28px;margin-bottom:12px;"><h2 style="margin:0 0 14px;font-size:15px;color:#eef1f5;">Signs in the owners' words</h2>
+{% for s in signs %}<span style="display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border-radius:999px;background:#272d38;font-size:13px;color:#eef1f5;">{{ s.sign }} <b style="color:#09D8C7;">{{ "{:,}".format(s.n) }}</b></span>{% endfor %}</div>
+{% endif %}
+{% if quote %}
+<div style="background:#171b23;border-radius:20px;padding:28px;margin-bottom:12px;"><h2 style="margin:0 0 14px;font-size:15px;color:#eef1f5;">In their words</h2>
+<blockquote style="margin:0;padding-left:12px;border-left:2px solid #09D8C7;color:#cfd5de;font-size:14px;">{{ quote }}</blockquote></div>
+{% endif %}
+<p style="padding:8px 4px;margin:0;color:#9aa3b2;font-size:12px;">You asked AutoSignal to email you this copy. Data: NHTSA vehicle complaints, cleaned by AutoSignal's pipeline. {{ note }}</p>
+</div></body></html>

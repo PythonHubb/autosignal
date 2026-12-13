@@ -1,0 +1,301 @@
+make,family,body
+ACURA,Integra,Hatchback
+ACURA,MDX,SUV
+ACURA,RDX,SUV
+ACURA,TL,Sedan
+ACURA,TLX,Sedan
+ACURA,TSX,Sedan
+ALFA ROMEO,Giulia,Sedan
+AUDI,A3,Sedan
+AUDI,A4,Sedan
+AUDI,A6,Sedan
+AUDI,A8,Sedan
+AUDI,Q3,SUV
+AUDI,Q5,SUV
+AUDI,Q7,SUV
+AUDI,Q8,SUV
+BMW,3 Series,Sedan
+BMW,4 Series,Coupe
+BMW,5 Series,Sedan
+BMW,7 Series,Sedan
+BMW,X1,SUV
+BMW,X3,SUV
+BMW,X5,SUV
+BMW,Z4,Coupe
+BMW,i3,Hatchback
+BUICK,Enclave,SUV
+BUICK,Encore,SUV
+BUICK,Envision,SUV
+BUICK,Lacrosse,Sedan
+BUICK,Lucerne,Sedan
+BUICK,Regal,Sedan
+BUICK,Verano,Sedan
+CADILLAC,ATS,Sedan
+CADILLAC,CTS,Sedan
+CADILLAC,Escalade,SUV
+CADILLAC,SRX,SUV
+CADILLAC,XT5,SUV
+CAN-AM,Ryker,
+CHEVROLET,Avalanche,Pickup
+CHEVROLET,Blazer,SUV
+CHEVROLET,Bolt EV,Hatchback
+CHEVROLET,Camaro,Coupe
+CHEVROLET,Captiva,SUV
+CHEVROLET,Cobalt,Sedan
+CHEVROLET,Colorado,Pickup
+CHEVROLET,Corvette,Coupe
+CHEVROLET,Cruze,Sedan
+CHEVROLET,Equinox,SUV
+CHEVROLET,HHR,Hatchback
+CHEVROLET,Impala,Sedan
+CHEVROLET,Malibu,Sedan
+CHEVROLET,Silverado,Pickup
+CHEVROLET,Silverado 1500,Pickup
+CHEVROLET,Silverado 2500,Pickup
+CHEVROLET,Silverado 3500,Pickup
+CHEVROLET,Sonic,Sedan
+CHEVROLET,Spark,Hatchback
+CHEVROLET,Suburban,SUV
+CHEVROLET,Tahoe,SUV
+CHEVROLET,Trailblazer,SUV
+CHEVROLET,Traverse,SUV
+CHEVROLET,Trax,SUV
+CHEVROLET,Volt,Hatchback
+CHRYSLER,200,Sedan
+CHRYSLER,300,Sedan
+CHRYSLER,300C,Sedan
+CHRYSLER,Pacifica,Minivan
+CHRYSLER,Pacifica Plug-In Hybrid,Minivan
+CHRYSLER,Sebring,Sedan
+CHRYSLER,Town & Country,Minivan
+DODGE,Avenger,Sedan
+DODGE,Caliber,Hatchback
+DODGE,Challenger,Coupe
+DODGE,Charger,Sedan
+DODGE,Dart,Sedan
+DODGE,Durango,SUV
+DODGE,Grand Caravan,Minivan
+DODGE,Journey,SUV
+DODGE,Nitro,SUV
+DODGE,Ram 1500,Pickup
+DODGE,Ram 2500,Pickup
+FIAT,500,Hatchback
+FIAT,500X,SUV
+FORD,Bronco,SUV
+FORD,Bronco Sport,SUV
+FORD,C-Max,Hatchback
+FORD,EcoSport,SUV
+FORD,Edge,SUV
+FORD,Escape,SUV
+FORD,Escape Hybrid,SUV
+FORD,Expedition,SUV
+FORD,Explorer,SUV
+FORD,F-150,Pickup
+FORD,F-150 Hybrid,Pickup
+FORD,F-250 Super Duty,Pickup
+FORD,F-350 Super Duty,Pickup
+FORD,Fiesta,Sedan
+FORD,Flex,SUV
+FORD,Focus,Sedan
+FORD,Fusion,Sedan
+FORD,Fusion Hybrid,Sedan
+FORD,Maverick Hybrid,Pickup
+FORD,Mustang,Coupe
+FORD,Mustang Mach-E,SUV
+FORD,Ranger,Pickup
+FORD,Taurus,Sedan
+FORD,Transit,Minivan
+FORD,Transit Connect,Minivan
+FORD,Windstar,Minivan
+FOREST RIVER,Cherokee,
+FREIGHTLINER,Cascadia,
+GENESIS,G80,Sedan
+GENESIS,GV70,SUV
+GMC,Acadia,SUV
+GMC,Canyon,Pickup
+GMC,Sierra 1500,Pickup
+GMC,Sierra 2500,Pickup
+GMC,Sierra 3500,Pickup
+GMC,Sierra Denali,Pickup
+GMC,Terrain,SUV
+GMC,Yukon,SUV
+GMC,Yukon XL,SUV
+HONDA,Accord,Sedan
+HONDA,Accord Hybrid,Sedan
+HONDA,CR-V,SUV
+HONDA,CR-V Hybrid,SUV
+HONDA,Civic,Sedan
+HONDA,Element,SUV
+HONDA,Fit,Hatchback
+HONDA,HR-V,SUV
+HONDA,Insight,Hatchback
+HONDA,Odyssey,Minivan
+HONDA,Passport,SUV
+HONDA,Pilot,SUV
+HONDA,Ridgeline,Pickup
+HYUNDAI,Accent,Sedan
+HYUNDAI,Azera,Sedan
+HYUNDAI,Elantra,Sedan
+HYUNDAI,Genesis,Sedan
+HYUNDAI,Ioniq 5,SUV
+HYUNDAI,Kona,SUV
+HYUNDAI,Kona Electric,SUV
+HYUNDAI,Palisade,SUV
+HYUNDAI,Santa Cruz,Pickup
+HYUNDAI,Santa Fe,SUV
+HYUNDAI,Santa Fe Sport,SUV
+HYUNDAI,Sonata,Sedan
+HYUNDAI,Sonata Hybrid,Sedan
+HYUNDAI,Tucson,SUV
+HYUNDAI,Tucson Hybrid,SUV
+HYUNDAI,Veloster,Hatchback
+HYUNDAI,Veracruz,SUV
+INFINITI,G37,Sedan
+INFINITI,JX35,SUV
+INFINITI,Q50,Sedan
+INFINITI,QX56,SUV
+INFINITI,QX60,SUV
+JAGUAR,XF,Sedan
+JEEP,Cherokee,SUV
+JEEP,Commander,SUV
+JEEP,Compass,SUV
+JEEP,Gladiator,Pickup
+JEEP,Grand Cherokee,SUV
+JEEP,Grand Cherokee 4xe,SUV
+JEEP,Liberty,SUV
+JEEP,Patriot,SUV
+JEEP,Renegade,SUV
+JEEP,Wrangler,SUV
+KIA,Cadenza,Sedan
+KIA,Carnival,Minivan
+KIA,EV6,SUV
+KIA,Forte,Sedan
+KIA,K5,Sedan
+KIA,Niro,SUV
+KIA,Optima,Sedan
+KIA,Rio,Sedan
+KIA,Sedona,Minivan
+KIA,Seltos,SUV
+KIA,Sorento,SUV
+KIA,Soul,Hatchback
+KIA,Sportage,SUV
+KIA,Stinger,Sedan
+KIA,Telluride,SUV
+LAND ROVER,Defender,SUV
+LAND ROVER,Discovery,SUV
+LAND ROVER,Discovery Sport,SUV
+LAND ROVER,Range Rover,SUV
+LAND ROVER,Range Rover Evoque,SUV
+LAND ROVER,Range Rover Sport,SUV
+LEXUS,ES,Sedan
+LEXUS,GS,Sedan
+LEXUS,IS,Sedan
+LEXUS,LS,Sedan
+LEXUS,NX,SUV
+LEXUS,RX,SUV
+LINCOLN,Aviator,SUV
+LINCOLN,MKC,SUV
+LINCOLN,MKS,Sedan
+LINCOLN,MKT,SUV
+LINCOLN,MKX,SUV
+LINCOLN,MKZ,Sedan
+LINCOLN,Navigator,SUV
+MAZDA,CX-30,SUV
+MAZDA,CX-5,SUV
+MAZDA,CX-9,SUV
+MAZDA,Mazda3,Sedan
+MAZDA,Mazda6,Sedan
+MAZDA,Tribute,SUV
+MERCEDES-BENZ,C-Class,Sedan
+MERCEDES-BENZ,CLA,Sedan
+MERCEDES-BENZ,E-Class,Sedan
+MERCEDES-BENZ,GL,SUV
+MERCEDES-BENZ,GLA,SUV
+MERCEDES-BENZ,GLC,SUV
+MERCEDES-BENZ,GLE,SUV
+MERCEDES-BENZ,GLK,SUV
+MERCEDES-BENZ,GLS,SUV
+MERCEDES-BENZ,M-Class,SUV
+MERCEDES-BENZ,S-Class,Sedan
+MERCEDES-BENZ,Sprinter,Minivan
+MERCURY,Grand Marquis,Sedan
+MERCURY,Mariner,SUV
+MERCURY,Milan,Sedan
+MINI,Cooper,Hatchback
+MITSUBISHI,Lancer,Sedan
+MITSUBISHI,Outlander,SUV
+MITSUBISHI,Outlander Sport,SUV
+NISSAN,Altima,Sedan
+NISSAN,Armada,SUV
+NISSAN,Frontier,Pickup
+NISSAN,Juke,SUV
+NISSAN,Kicks,SUV
+NISSAN,Leaf,Hatchback
+NISSAN,Maxima,Sedan
+NISSAN,Murano,SUV
+NISSAN,Pathfinder,SUV
+NISSAN,Quest,Minivan
+NISSAN,Rogue,SUV
+NISSAN,Rogue Sport,SUV
+NISSAN,Sentra,Sedan
+NISSAN,Titan,Pickup
+NISSAN,Versa,Sedan
+NISSAN,Versa Note,Hatchback
+NISSAN,Xterra,SUV
+PONTIAC,G6,Sedan
+PONTIAC,Vibe,Hatchback
+PORSCHE,Cayenne,SUV
+PORSCHE,Macan,SUV
+PORSCHE,Taycan,Sedan
+RAM,1500,Pickup
+RAM,2500,Pickup
+RAM,3500,Pickup
+RAM,ProMaster,Minivan
+SATURN,Aura,Sedan
+SATURN,Ion,Sedan
+SATURN,Vue,SUV
+SUBARU,Ascent,SUV
+SUBARU,Crosstrek,SUV
+SUBARU,Forester,SUV
+SUBARU,Impreza,Sedan
+SUBARU,Legacy,Sedan
+SUBARU,Outback,SUV
+SUBARU,WRX,Sedan
+SUBARU,XV Crosstrek,SUV
+TESLA,Model 3,Sedan
+TESLA,Model S,Sedan
+TESLA,Model X,SUV
+TESLA,Model Y,SUV
+TOYOTA,4Runner,SUV
+TOYOTA,Avalon,Sedan
+TOYOTA,C-HR,SUV
+TOYOTA,Camry,Sedan
+TOYOTA,Corolla,Sedan
+TOYOTA,Corolla Cross,SUV
+TOYOTA,FJ Cruiser,SUV
+TOYOTA,Highlander,SUV
+TOYOTA,Prius,Hatchback
+TOYOTA,Prius V,Hatchback
+TOYOTA,RAV4,SUV
+TOYOTA,Sequoia,SUV
+TOYOTA,Sienna,Minivan
+TOYOTA,Tacoma,Pickup
+TOYOTA,Tundra,Pickup
+TOYOTA,Venza Hybrid,SUV
+TOYOTA,Yaris,Hatchback
+VOLKSWAGEN,Atlas,SUV
+VOLKSWAGEN,Atlas Cross Sport,SUV
+VOLKSWAGEN,Beetle,Hatchback
+VOLKSWAGEN,GTI,Hatchback
+VOLKSWAGEN,Golf,Hatchback
+VOLKSWAGEN,Golf Sportwagen,Hatchback
+VOLKSWAGEN,ID.4,SUV
+VOLKSWAGEN,Jetta,Sedan
+VOLKSWAGEN,Passat,Sedan
+VOLKSWAGEN,Routan,Minivan
+VOLKSWAGEN,Taos,SUV
+VOLKSWAGEN,Tiguan,SUV
+VOLKSWAGEN,Touareg,SUV
+VOLVO,S60,Sedan
+VOLVO,XC60,SUV
+VOLVO,XC90,SUV

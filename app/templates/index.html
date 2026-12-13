@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-view="report">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSignal</title>
+<meta name="description" content="Where owners of a car say it went wrong, from cleaned NHTSA complaints.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2309D8C7'/%3E%3Cpath d='M6 18c3-6 6-6 10 0s7 6 10 0' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Theme, view and animation state before the first paint. Storage may be blocked, so every read is guarded. */
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('as-theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') d.dataset.theme = t;
+  var v = location.hash.slice(1).split('/')[0];
+  d.dataset.view = v === 'studio' || v === 'watchlist' ? v : 'report';
+  d.classList.add('js', 'no-anim');
+})();
+</script>
+<link rel="preload" href="/static/fonts/urbanist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/tokens.css?v={{ v['css/tokens.css'] }}">
+<link rel="stylesheet" href="/static/css/base.css?v={{ v['css/base.css'] }}">
+<link rel="stylesheet" href="/static/css/app.css?v={{ v['css/app.css'] }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top" data-section="topbar">
+  <a class="brand" href="#report" aria-label="AutoSignal home">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" class="brand__ring"/><path d="M6 18c3-6 6-6 10 0s7 6 10 0" class="brand__wave"/></svg>
+    <span>AutoSignal</span>
+  </a>
+  <nav class="seg" aria-label="Main">
+    <a href="#report" data-view="report">Report</a>
+    <a href="#studio" data-view="studio">Cleaning studio<span class="seg__dot" id="runDot" hidden><span class="visually-hidden">, cleaning in progress</span></span></a>
+    <a href="#watchlist" data-view="watchlist">Watchlist <span class="seg__n" id="watchN"></span></a>
+    <span class="seg__pill" aria-hidden="true"></span>
+  </nav>
+  <div class="top__tools">
+    <div class="search-wrap"><label class="search"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="text" name="q" placeholder="Search a make or model" aria-label="Search a make or model" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" id="q"></label><ul class="sugg glass" id="sugg" role="listbox" aria-label="Matching cars" hidden></ul></div>
+    <div class="top__btns">
+    <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to light mode">
+      <svg class="i-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="iconbtn bell" id="bell" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span class="bell__n" id="bellN" hidden></span>
+    </button>
+    </div>
+  </div>
+</header>
+<script>
+/* Mark the active nav link and the theme button's label in the same frame as the first paint. */
+(function () {
+  var d = document.documentElement, a = document.querySelector('.seg a[data-view="' + d.dataset.view + '"]');
+  if (a) a.setAttribute('aria-current', 'page');
+  document.getElementById('themeBtn').setAttribute('aria-label', d.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+})();
+</script>
+
+<main id="main" class="wrap" data-featured-make="{{ featured[0] }}" data-featured-family="{{ featured[1] }}" data-featured-year="{{ featured[2] }}">
+<div class="view" id="view-report" data-view="report">
+
+  <section class="hero card" data-section="hero" aria-labelledby="carTitle">
+    <div class="hero__info">
+      <p class="hero__kind" id="kind"></p>
+      <h1 id="carTitle"></h1>
+      <p class="hero__sub" id="heroSub" hidden><span id="hYear"></span> model year, <span id="hCount" class="num"></span> owner <span id="hNoun">complaints</span></p>
+      <div class="gear" role="radiogroup" aria-label="Model year" id="gear"></div>
+      <button type="button" class="btn btn--primary follow" id="follow" aria-pressed="false" hidden>
+        <svg class="follow__tick" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="follow__label">Follow this car</span>
+      </button>
+      <button type="button" class="textlink" data-email="report" hidden>Email me this report</button>
+      <p class="hero__note">Reported by owners, not confirmed defects.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage__car"><div id="car"></div><div class="stage__spots" id="spots" role="group" aria-label="Where owners report problems"></div></div>
+      <p class="stage__hint">Why a car: each point sits on the part owners complained about. Bigger means more complaints.</p>
+    </div>
+    <aside class="detail glass" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <p class="visually-hidden" id="rStatus" role="status"></p>
+  <div class="stateful" id="stateful" data-state="loading" tabindex="-1">
+  <div class="state state--full">
+    <div class="bento">
+      <article class="card stat" data-section="stat-complaints"><h2>Complaints</h2><p class="big num" data-key="complaints"></p><p class="stat__foot" id="complaintsFoot"></p></article>
+      <article class="card stat"><h2>Crashes</h2><p class="big num" data-key="crash"></p><p class="stat__foot"><span class="num" data-key="injured"></span> <span id="injNoun">people</span> injured</p></article>
+      <article class="card stat"><h2>Fires</h2><p class="big num" data-key="fire"></p><p class="stat__foot">Reported with the complaint</p></article>
+      <article class="card stat"><h2>Typical mileage</h2><p class="big num"><span data-key="medianMiles"></span><small>mi</small></p><p class="stat__foot" id="milesFoot"></p></article>
+
+      <section class="card span2" data-section="model-years" aria-labelledby="yH">
+        <header class="card__head"><h2 id="yH">Every model year</h2><p id="yearsNote"></p></header>
+        <div class="lolly" id="lolly"></div>
+        <p class="why">Why a lollipop: one thin stem per model year compares many years without heavy bars.</p>
+      </section>
+      <section class="card span2" data-section="trend" aria-labelledby="tH">
+        <header class="card__head"><h2 id="tH">Complaints each quarter</h2><p id="peakTxt"></p></header>
+        <div class="trend" id="trend"><svg id="trendSvg" role="img" aria-labelledby="tH"></svg><span class="trend__pill num" id="peakPill"></span></div>
+        <div class="trend__x num" id="trendX" aria-hidden="true"></div>
+        <p class="why">Why a line: the quarters run left to right, so a rise or a peak shows at a glance.</p>
+      </section>
+
+      <section class="card span2" data-section="symptoms" aria-labelledby="sH">
+        <header class="card__head"><h2 id="sH">Signs in the owners' words</h2><p>Found by reading the complaint text. Pick one to mark it below.</p></header>
+        <ul class="signs" id="signs"></ul>
+        <p class="why">Why bars: the longest bar is the sign owners name most.</p>
+      </section>
+      <section class="card span2 dark studio-teaser" data-section="cleaning-link" aria-labelledby="clH">
+        <h2 id="clH"></h2>
+        <ol class="pipe" aria-label="Cleaning steps">
+          <li>Read the raw file</li><li>Keep vehicles only</li><li>Merge repeats</li><li>Fix dates and miles</li><li>Unify model names</li><li>Read the text</li>
+        </ol>
+        <ul class="fixes" id="fixes" aria-label="Real fixes from the raw file"></ul>
+        <div class="studio-teaser__acts"><a class="btn btn--ghost" href="#studio">See every step</a><a class="textlink" href="#studio">Watch how we cleaned it</a></div>
+      </section>
+
+      <section class="card span3 reports" data-section="owner-reports" aria-labelledby="rH">
+        <header class="card__head"><h2 id="rH">In the owners' words</h2><p id="rFilter" aria-live="polite"></p></header>
+        <ol class="rlist" id="reports"></ol>
+        <div class="more"><button type="button" class="btn" id="more" hidden>Show more</button></div>
+      </section>
+      <section class="card explore" data-section="explore" aria-labelledby="eH">
+        <header class="card__head"><h2 id="eH">Explore by body</h2></header>
+        <div class="bodies" role="tablist" aria-label="Body type" id="bodies"></div>
+        <div id="exPanel" role="tabpanel" aria-label="Most reported cars of this body type"><div class="explore__car" id="exCar" aria-hidden="true"></div>
+        <ol class="models" id="models"></ol></div>
+      </section>
+    </div>
+  </div>
+  <div class="state state--loading" aria-hidden="true"><div class="bento"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk span2 tall"></div><div class="sk span2 tall"></div></div></div>
+  <div class="state state--empty card"><h2>No complaints for this model year yet</h2><p id="emptyNote"></p><button type="button" class="btn" data-act="follow">Follow this car</button></div>
+  <div class="state state--nodb card"><h2>No cleaned data yet</h2><p>AutoSignal reads only cleaned data. Run the pipeline once and every report fills in.</p><a class="btn btn--primary" href="#studio">Open the cleaning studio</a></div>
+  <div class="state state--unknown card"><h2>We could not find that car</h2><p id="unkNote"></p><button type="button" class="btn" data-act="search">Search for a car</button></div>
+  <div class="state state--error card" role="alert"><h2>This report did not load</h2><p id="errNote">Nothing was lost; try again in a moment.</p><button type="button" class="btn" data-act="retry">Try again</button></div>
+  </div>
+</div>
+
+<div class="view" id="view-studio" data-view="studio">
+  <section class="card s-hero" data-section="studio-hero" aria-labelledby="stH">
+    <div class="runbar" id="runbar" role="progressbar" aria-label="Cleaning in progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+      <p class="runbar__t"><strong>Cleaning in progress</strong> <span class="num" id="runbarT"></span></p>
+      <span class="runbar__bar"><span id="runbarFill"></span></span>
+    </div>
+    <div class="s-hero__text">
+      <p class="hero__kind">Data pipeline</p>
+      <h1 id="stH">Cleaning studio</h1>
+      <p class="s-hero__lead" id="sLead"></p>
+      <div class="s-hero__acts">
+        <button type="button" class="btn btn--primary" id="runBtn"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5-9-5.5Z" fill="currentColor"/></svg><span id="runLbl">Run the pipeline</span></button>
+        <a class="textlink" href="https://github.com/PythonHubb/autosignal/blob/main/CLEANING_REPORT.md" target="_blank" rel="noopener" id="mdBtn">Read the cleaning report</a>
+      </div>
+      <p class="hero__note s-hero__line" id="sLine" hidden></p>
+      <p class="visually-hidden" id="sStatus" role="status"></p>
+    </div>
+    <div class="funnel" id="funnel" aria-label="Rows left after each step"></div>
+  </section>
+
+  <section class="card messy" data-section="messy-file" aria-labelledby="mfH">
+    <header class="card__head"><h2 id="mfH">The messy file</h2><p>Three rows exactly as NHTSA ships them: no header, one field after another. &#8677; marks a tab.</p></header>
+    <pre class="rawline messy__rows" id="messyRows" tabindex="0" aria-label="Three rows of the raw file. Scroll sideways to read them."></pre>
+  </section>
+
+  <section class="card alert" id="pipeErr" role="alert" hidden>
+    <h2 id="pipeErrT"></h2>
+    <p id="pipeErrP"></p>
+    <button type="button" class="btn btn--small" id="pipeRetry">Try again</button>
+  </section>
+  <section class="card tl" id="tl" data-section="cleaning-timeline" aria-labelledby="tlH" tabindex="0">
+    <header class="tl__head">
+      <h2 id="tlH">How we cleaned it <span class="tl__num" id="tlNum"></span></h2>
+      <p class="tl__rows"><span class="num" id="tlRows">–</span> rows left</p>
+    </header>
+    <div class="tl__step" id="tlStep" aria-live="polite"></div>
+    <div class="tl__prog" id="tlProg" role="group" aria-label="Steps"></div>
+    <div class="tl__ctrl">
+      <button type="button" class="btn" id="tlPrev" aria-label="Previous step">Previous</button>
+      <button type="button" class="btn btn--primary" id="tlPlay">Play</button>
+      <button type="button" class="btn" id="tlNext" aria-label="Next step">Next</button>
+      <p class="tl__hint">Pauses while your mouse is on it. Arrow keys work too.</p>
+    </div>
+  </section>
+
+  <header class="details"><h2>The details</h2><p>Every step with its chart, its code and more examples. The pipeline reads the complaints received 2020 to 2023; the 2024 ones are added with Import 2024 archive on the Watchlist.</p></header>
+  <div class="steps-wrap">
+    <section class="card steps" data-section="steps" aria-labelledby="spH">
+      <header class="card__head"><h2 id="spH">Twelve steps</h2><p>Pick one to see what it found.</p></header>
+      <ol class="steplist" id="steplist"></ol>
+    </section>
+    <section class="card stepview" id="stepview" data-section="step-detail"></section>
+  </div>
+
+  <section class="card repair" data-section="row-repair" aria-labelledby="rpH">
+    <header class="card__head"><h2 id="rpH">A real row, repaired</h2>
+      <div class="repair__tabs" role="group" aria-label="Pick a row" id="repairTabs"></div>
+    </header>
+    <pre class="rawline" id="rawline" aria-label="The row as it sits in the raw file"></pre>
+    <div class="fields" id="fields"></div>
+    <div class="repair__bar"><button type="button" class="btn btn--small" id="playRow">Repair this row</button><p class="repair__step" id="repairStep"></p></div>
+  </section>
+
+  <section class="card db" data-section="database" aria-labelledby="dbH">
+    <header class="card__head"><h2 id="dbH">The database</h2><p>autosignal.db, SQLite. Every page of AutoSignal reads it, never the raw file.</p></header>
+    <ul class="tables" id="tables"></ul>
+    <h3 class="db__h">Three cleaned rows of complaints</h3>
+    <div class="db__rows" tabindex="0" role="region" aria-label="Three cleaned rows of complaints. Scroll sideways to read them."><table id="dbRows"></table></div>
+    <a class="btn btn--primary db__go" href="#report">Open the dashboard</a>
+  </section>
+  <section class="card checked" data-section="checked-by-hand" aria-labelledby="hH">
+    <header class="card__head"><h2 id="hH">Checked by hand</h2><p>What the code would have got wrong.</p></header>
+    <ul class="checks" id="checks"></ul>
+  </section>
+</div>
+
+<div class="view" id="view-watchlist" data-view="watchlist">
+  <section class="card w-hero" data-section="watch-hero" aria-labelledby="wH">
+    <div>
+      <p class="hero__kind">Watchlist</p>
+      <h1 id="wH">Cars you follow</h1>
+      <p class="s-hero__lead" id="wLead"></p>
+    </div>
+    <div class="w-import">
+      <button type="button" class="btn btn--primary" id="importBtn">Import 2024 archive</button>
+      <div class="w-progress" id="wProg" hidden><span class="w-progress__bar"><span id="wProgFill"></span></span><span class="w-progress__t" id="wProgT" aria-live="polite"></span></div>
+      <p class="w-err" id="wErr" role="alert" hidden><span id="wErrT"></span> <button type="button" class="linkbtn" id="importRetry">Try again</button></p>
+      <p class="hero__note" id="wNote"></p>
+    </div>
+  </section>
+  <div class="w-grid" id="wGrid">
+    <div class="w-main">
+      <ul class="wcards" id="wcards"></ul>
+      <section class="card state--emptywatch" id="wEmpty" hidden>
+        <div class="explore__car" id="wEmptyCar" aria-hidden="true"></div>
+        <h2>You are not following any car yet</h2>
+        <p>Open a car's report and press Follow. Complaints about it added from the 2024 archive show up here.</p>
+        <button type="button" class="btn" data-act="search">Find a car</button>
+      </section>
+    </div>
+    <section class="card inbox" id="inboxCard" data-section="notifications" aria-labelledby="nH">
+      <header class="card__head"><h2 id="nH" tabindex="-1">Notifications</h2><button type="button" class="linkbtn" id="markRead" hidden>Mark all read</button></header>
+      <div class="offer" id="offer" hidden><p><strong>Want this update by email too?</strong> A copy in your inbox you can check any time.</p><div class="offer__acts"><button type="button" class="btn btn--small" data-email="watch">Email it to me</button><button type="button" class="linkbtn" id="offerNo">No thanks</button></div></div>
+      <ol class="inbox__list" id="inbox"></ol>
+      <p class="note note--none" id="inboxNone" hidden>No notifications yet. Import the 2024 archive to see what it adds for your cars.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<dialog class="mail glass" id="mail" aria-labelledby="mailH">
+  <form method="dialog" class="mail__form" id="mailForm" novalidate>
+    <h2 id="mailH">Email this report</h2>
+    <p class="mail__what" id="mailWhat"></p>
+    <label class="mail__field"><span>Your email</span><input type="email" name="email" id="mailTo" autocomplete="email" inputmode="email" required placeholder="name@example.com"></label>
+    <p class="mail__err" id="mailErr" aria-live="polite"></p>
+    <p class="mail__note" id="mailNote" role="alert" hidden></p>
+    <label class="mail__check"><input type="checkbox" name="remember" checked> Remember this address</label>
+    <div class="mail__acts"><button type="button" class="linkbtn" id="mailCancel">Cancel</button><button type="submit" class="btn btn--primary" id="mailSend">Send</button></div>
+  </form>
+  <div class="mail__done" id="mailDone" hidden>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" class="mail__ring"/><path d="M14 25l7 7 13-15" class="mail__tick"/></svg>
+    <h2 id="mailDoneH">Sent</h2><p id="mailDoneT" role="status"></p>
+    <div class="mail__acts"><button type="button" class="btn" id="mailClose">Done</button></div>
+  </div>
+</dialog>
+
+<dialog class="mail glass" id="runAsk" aria-labelledby="runAskH" aria-describedby="runAskT">
+  <h2 id="runAskH">Run the pipeline?</h2>
+  <p class="mail__what" id="runAskT"></p>
+  <div class="mail__acts"><button type="button" class="linkbtn" id="runAskNo" autofocus>Cancel</button><button type="button" class="btn btn--primary" id="runAskYes">Run the pipeline</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" class="toast__undo" id="undo" hidden>Undo</button></div>
+
+<script src="/static/js/app.js?v={{ v['js/app.js'] }}" defer></script>
+<script src="/static/js/report.js?v={{ v['js/report.js'] }}" defer></script>
+<script src="/static/js/studio.js?v={{ v['js/studio.js'] }}" defer></script>
+<script src="/static/js/watchlist.js?v={{ v['js/watchlist.js'] }}" defer></script>
+<script src="/static/js/email.js?v={{ v['js/email.js'] }}" defer></script>
+</body>
+</html>

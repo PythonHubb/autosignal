@@ -1,0 +1,2 @@
+tests/fixtures/*.tsv -text
+data/reference/demo_rows.tsv -text
